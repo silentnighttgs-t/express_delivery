@@ -1,0 +1,28 @@
+Module,FrontFunction,HTTP Method,Route,Parameters,Response Data Type,Notes
+Auth,useUserStore.login,POST,/auth/login,"{username,password}",ApiResponse<{token,user}>,登录
+Auth,useUserStore.register,POST,/auth/register,"{username,password,role,confirmPassword,buildingId,realName,phone}",ApiResponse,注册
+Building,getBuildings,GET,/building, -,ApiResponse<DormitoryBuilding[]>,获取楼栋列表
+Building,getBuildingById,GET,/building/:id, -,ApiResponse<BuildingVO>,按ID查询楼栋
+Building,addBuilding,POST,/building,"{buildingName}",ApiResponse,添加楼栋
+Building,updateBuilding,PUT,/building/:id,"{buildingName?,status?}",ApiResponse,更新楼栋
+Building,deleteBuilding,DELETE,/building/:id, -,ApiResponse,删除楼栋
+Building,getBuildingStats,GET,/building/stats, -,ApiResponse<BuildingStatsVO[]>,楼栋统计
+Express,getExpressList,GET,/express,"?page=&size=&status?&buildingId?",ApiResponse<ExpressListVO>,查询快件列表
+Express,getExpressById,GET,/express/:id, -,ApiResponse<ExpressVO>,按ID查询快件
+Express,inputExpress,POST,/express,"ExpressInputRequest",ApiResponse,驿站入库
+Express,sendExpress,POST,/express/send,"SendExpressRequest",ApiResponse,学生寄件
+Express,updateExpressStatus,PUT,/express/:id/status,"{status}",ApiResponse,更新快件状态
+Express,signExpress,PUT,/express/:id/sign, -,ApiResponse,签收
+Express,returnExpress,PUT,/express/:id/return, -,ApiResponse,退回
+Delivery,loadDeliveries,GET,/delivery/list,"?staffId=&page=&size=&status?",ApiResponse<{list,total,page,size}>,配送记录列表
+Delivery,completeDelivery,PUT,/delivery/complete,"{id}",ApiResponse,确认送达
+Delivery,acceptTask,POST,/delivery/accept,"{expressId,staffId}",ApiResponse,接单
+Delivery,acceptAll,POST,/delivery/accept/all,"{buildingId,staffId}",ApiResponse,批量接单
+Admin,loadUsers,GET,/admin/users,"?page=&size=&username?&realName?&role?",ApiResponse<{list,total,page,size}>,用户列表
+Admin,createUser,POST,/admin/user,RegisterRequest,ApiResponse,添加用户
+Admin,updateUser,PUT,/admin/user/:id,RegisterRequest,ApiResponse,更新用户
+Admin,toggleUserStatus,PUT,/admin/user/:id/status, -,ApiResponse,启用/禁用用户
+Admin,getExceptionStats,GET,/admin/exception/stats, -,ApiResponse,异常统计
+Admin,getStuckExpress,GET,/admin/exception/stuck, -,ApiResponse<ExpressVO[]>,滞留快件列表
+
+"Notes: All responses wrap data in ApiResponse {code,message,data}. For list endpoints data often uses {list,total,page,size}."
